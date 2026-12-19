@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <meta name="description" content="A private, local-first mood check-in and reflection space.">
+    <title>EmotionOS — a little space to notice</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="EmotionOS home">
+        <span class="brand-mark" aria-hidden="true">e</span>
+        <span>emotion<span class="brand-light">os</span></span>
+      </a>
+      <div class="header-note"><span class="privacy-dot"></span> Your check-ins stay in this browser</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="welcome">
+        <p class="eyebrow">A PRIVATE SPACE FOR REFLECTION</p>
+        <h1>A little more in tune<br>with <em>yourself.</em></h1>
+        <p class="welcome-copy">Notice how you feel, in your own words and on your own terms. No scores to chase. No predictions about who you are.</p>
+      </section>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+      <aside id="storage-notice" class="storage-notice" aria-label="Privacy information" hidden>
+        <strong>Private by design</strong>
+        <span>Your entries are stored in this browser only. They are not encrypted, so use a private device. Nothing is sent to a server.</span>
+      </aside>
+
+      <section class="dashboard" aria-label="Mood reflection dashboard">
+        <section class="card checkin-card" aria-labelledby="checkin-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">A MOMENT FOR YOU</p>
+              <h2 id="checkin-title">How are you, right now?</h2>
+            </div>
+            <span class="card-index">01</span>
+          </div>
+
+          <form id="checkin-form">
+            <fieldset class="mood-fieldset">
+              <legend class="field-label">Choose what feels closest</legend>
+              <div class="mood-options">
+                <label class="mood-option">
+                  <input type="radio" name="score" value="1" required>
+                  <span class="mood-face" aria-hidden="true">1</span>
+                  <span>Very low</span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="score" value="2">
+                  <span class="mood-face" aria-hidden="true">2</span>
+                  <span>Low</span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="score" value="3">
+                  <span class="mood-face" aria-hidden="true">3</span>
+                  <span>Okay</span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="score" value="4">
+                  <span class="mood-face" aria-hidden="true">4</span>
+                  <span>Good</span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="score" value="5">
+                  <span class="mood-face" aria-hidden="true">5</span>
+                  <span>Very good</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="emotion-fieldset">
+              <legend class="field-label">Anything else present? <span class="optional">(optional)</span></legend>
+              <div class="emotion-options">
+                <label><input type="checkbox" name="emotions" value="Calm"><span>Calm</span></label>
+                <label><input type="checkbox" name="emotions" value="Anxious"><span>Anxious</span></label>
+                <label><input type="checkbox" name="emotions" value="Tired"><span>Tired</span></label>
+                <label><input type="checkbox" name="emotions" value="Hopeful"><span>Hopeful</span></label>
+                <label><input type="checkbox" name="emotions" value="Overwhelmed"><span>Overwhelmed</span></label>
+                <label><input type="checkbox" name="emotions" value="Energized"><span>Energized</span></label>
+                <label><input type="checkbox" name="emotions" value="Sad"><span>Sad</span></label>
+                <label><input type="checkbox" name="emotions" value="Grateful"><span>Grateful</span></label>
+              </div>
+            </fieldset>
+
+            <label class="field-label" for="note">What is on your mind? <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" rows="3" maxlength="500" placeholder="A thought, a moment, or just a few words..."></textarea>
+
+            <label class="field-label" for="helpful">What might help right now? <span class="optional">(optional)</span></label>
+            <input id="helpful" name="helpful" type="text" maxlength="240" placeholder="A short walk, a pause, reaching out...">
+
+            <div class="form-footer">
+              <span class="form-hint">Only you decide what to write.</span>
+              <button class="primary-button" type="submit">Save check-in <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="insights-column" aria-label="Your patterns">
+          <section class="card trend-card" aria-labelledby="trend-title">
+            <div class="card-heading compact">
+              <div>
+                <p class="eyebrow">A GENTLE LOOK BACK</p>
+                <h2 id="trend-title">Your recent rhythm</h2>
+              </div>
+              <span class="card-index">02</span>
+            </div>
+            <div id="trend-summary" class="trend-summary"></div>
+            <div class="chart-heading">
+              <span>Daily average</span>
+              <span>Last 14 days</span>
+            </div>
+            <div id="mood-chart" class="mood-chart"></div>
+            <p class="chart-caption">A reflection of your check-ins, not a forecast.</p>
+          </section>
+
+          <section class="card exercise-card" aria-labelledby="pause-title">
+            <div class="exercise-icon" aria-hidden="true">~</div>
+            <p class="eyebrow">A SMALL PAUSE</p>
+            <h2 id="pause-title">Try a softer breath</h2>
+            <p>Breathe in gently for 4 counts, then out for 6. Repeat if it feels comfortable. You can stop whenever you like.</p>
+            <button id="breathing-button" class="secondary-button" type="button" aria-pressed="false">Start a 1-minute pause</button>
+            <p id="breathing-status" class="breathing-status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="card timeline-card" aria-labelledby="timeline-title">
+        <div class="card-heading timeline-heading">
+          <div>
+            <p class="eyebrow">YOUR NOTES, YOURS TO KEEP</p>
+            <h2 id="timeline-title">Check-in timeline</h2>
+          </div>
+          <span class="card-index">03</span>
+        </div>
+        <div class="timeline-controls">
+          <label class="search-wrap">
+            <span class="visually-hidden">Search your check-ins</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="timeline-search" type="search" placeholder="Search notes or emotions">
+          </label>
+          <label class="select-wrap">
+            <span class="visually-hidden">Filter by mood</span>
+            <select id="mood-filter">
+              <option value="">All moods</option>
+              <option value="1">Very low</option>
+              <option value="2">Low</option>
+              <option value="3">Okay</option>
+              <option value="4">Good</option>
+              <option value="5">Very good</option>
+            </select>
+          </label>
+        </div>
+        <ol id="timeline" class="timeline-list"></ol>
+      </section>
+
+      <section class="privacy-tools" aria-labelledby="privacy-title">
+        <div>
+          <p class="eyebrow">YOU ARE IN CONTROL</p>
+          <h2 id="privacy-title">Take your data with you.</h2>
+          <p>Export a copy or remove every check-in from this browser.</p>
+        </div>
+        <div class="privacy-actions">
+          <button id="export-button" class="secondary-button" type="button">Export my data</button>
+          <button id="clear-button" class="text-button danger-button" type="button">Delete all check-ins</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>EmotionOS is a reflection tool, not a medical service.</span>
+        <span>Made for noticing, never diagnosing.</span>
+      </footer>
+    </main>
+    <script type="module">
+      const button = document.querySelector("#breathing-button");
+      const status = document.querySelector("#breathing-status");
+      let timer;
+      let interval;
+      let remaining = 60;
+
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") {
+          window.clearInterval(interval);
+          window.clearTimeout(timer);
+          button.setAttribute("aria-pressed", "false");
+          button.textContent = "Start a 1-minute pause";
+          status.textContent = "Pause ended. Take the next moment at your pace.";
+          remaining = 60;
+          return;
+        }
+
+        remaining = 60;
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = "End pause";
+        status.textContent = "Breathe in gently for 4 counts, then out for 6. Stop if this feels uncomfortable.";
+        interval = window.setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            window.clearInterval(interval);
+            button.setAttribute("aria-pressed", "false");
+            button.textContent = "Start a 1-minute pause";
+            status.textContent = "One minute complete. Notice how you feel, without needing to change it.";
+            remaining = 60;
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

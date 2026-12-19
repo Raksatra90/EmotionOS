@@ -1,42 +1,39 @@
 # EmotionOS
 
-EmotionOS is a concept for a privacy-first AI companion that helps people reflect on emotional patterns over time. It aims to remember context the user chooses to save, support self-reflection, and offer optional calming exercises—not diagnose or treat health conditions.
+EmotionOS is a privacy-first reflection app for noticing how you feel over time. The first MVP focuses on manual mood check-ins, a searchable timeline, simple descriptive trends, and an optional breathing pause.
 
-> **Project status:** Early concept. The capabilities below are planned and are not implemented yet.
+## Run locally
 
-## Vision
+No runtime dependencies or account are required. From this directory, serve the static files:
 
-An assistant that can connect a present moment to patterns the user has chosen to remember. For example, it might help someone recall what worked during a previous stressful period, while keeping the person in control of their data and next steps.
+```sh
+python3 -m http.server 8000
+```
 
-## Planned capabilities
+Open <http://localhost:8000>. Run the unit tests with:
 
-- Conversational reflection, with optional voice input and output
-- Long-term, searchable memories and a personal timeline
-- User-reviewed mood check-ins and visual trends
-- Optional speech-prosody signals, presented as uncertain observations
-- Optional camera-based expression signals, disabled unless explicitly enabled
-- User-controlled sleep context and stress-pattern reflection
-- Personalized breathing, grounding, and other calming exercises
-- Gentle prompts when patterns may suggest sustained strain
+```sh
+npm test
+```
 
-## Privacy and safety principles
+## MVP features
 
-- **Explicit consent:** microphone, camera, and integrations are opt-in and can be turned off at any time.
-- **User control:** make memory review, correction, export, and deletion straightforward.
-- **Local-first direction:** prefer on-device processing and storage where practical; any cloud processing should be optional and clearly explained.
-- **Uncertainty is visible:** emotional signals are imperfect estimates, not facts about a person's inner state.
-- **No diagnosis:** do not present stress, sleep, burnout, or emotion features as medical assessments or substitutes for professional care.
-- **No high-stakes decisions:** inferred emotional data must not be used to make consequential decisions about a person.
-- **Support, not pressure:** prompts and exercises are suggestions; the user can ignore them or change the subject.
+- Save a 1-to-5 mood check-in with optional emotion tags, a note, and what might help.
+- Review recent check-ins in a searchable, mood-filterable timeline.
+- See a 14-day chart and compare the latest seven days with the previous seven when enough check-ins exist.
+- Export check-ins as JSON, delete individual check-ins, or clear all saved data.
+- Try an optional one-minute breathing pause; it can be stopped at any time.
 
-## Suggested first milestones
+## Data and privacy
 
-1. Define the data model, consent flows, and local storage boundaries.
-2. Build manual mood check-ins with a private timeline and clear export/delete controls.
-3. Add conversational reflection over memories the user has reviewed and chosen to keep.
-4. Explore optional voice features, with transparent controls and uncertainty labels.
-5. Consider integrations only after their data flows and privacy implications are documented.
+Check-ins are stored in this browser's `localStorage`. The app currently sends no check-in data to a server and makes no external API calls. Browser storage is **not encrypted**; avoid using a shared device or browser profile. Export data before clearing browser storage if you want to keep a copy.
+
+The trend is only a summary of check-ins the user entered. It does not infer a diagnosis, predict stress or burnout, or make decisions about a person. The breathing exercise is optional and is not medical advice.
+
+## Not implemented yet
+
+Voice conversation, speech or facial emotion recognition, sleep analysis, AI-generated reflections, cloud sync, and burnout prediction are not part of this MVP. Any future sensing must be opt-in, clearly labeled as uncertain, and designed with review, export, and deletion controls.
 
 ## Contributing
 
-This repository is a starting point for the concept. Before implementing sensing or emotional inference, document the data collected, where it is processed, retention behavior, and how users can opt out and delete it.
+Before adding collection, inference, or synchronization features, document what data is processed, where it is stored, retention behavior, and how users can opt out and delete it.
